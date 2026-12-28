@@ -5,36 +5,31 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import java.io.File;
 import java.io.IOException;
 
-@SuppressWarnings("unused")
-public class VelvetyGlobalConfig {
+public class VelvetyGlobalConfig extends ConfigPart {
 
-    private static YamlConfiguration config;
+    private static VelvetyGlobalConfig instance;
 
-    private static int version;
+    public static VelvetyGlobalConfig get() {
+        return instance;
+    }
 
-    protected static void init(File dir) {
+    static void init(File dir) {
         File configFile = new File(dir, "velvety-global.yml");
-        config = new YamlConfiguration();
+        YamlConfiguration config = new YamlConfiguration();
 
-        if (configFile.exists()) {
-            try {
-                config.load(configFile);
-            } catch (IOException | InvalidConfigurationException e) {
-                throw new RuntimeException("Cannot load velvety-global.yml, check for any errors.", e);
-            }
+        try {
+            if (configFile.exists()) config.load(configFile);
+        } catch (IOException | InvalidConfigurationException e) {
+            throw new RuntimeException("Cannot load velvety-global.yml, check for any errors.", e);
         }
 
-        version = getInt("config-version", VelvetyConfig.VERSION);
-        set("config-version", VelvetyConfig.VERSION);
+        instance = new VelvetyGlobalConfig();
+        ConfigPart.loadRoot(instance, config, null);
 
-        VelvetyConfig.readConfig(VelvetyGlobalConfig.class, null, configFile, config);
-    }
-
-    private static void set(String path, Object value) {
-        VelvetyConfig.set(config, path, value);
-    }
-
-    private static int getInt(String path, int def) {
-        return VelvetyConfig.getInt(config, path, def);
+        try {
+            config.save(configFile);
+        } catch (IOException e) {
+            VelvetyConfig.LOGGER.error("Could not save {}", configFile.getName(), e);
+        }
     }
 }
