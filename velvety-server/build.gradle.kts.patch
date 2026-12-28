@@ -1,0 +1,123 @@
+--- a/paper-server/build.gradle.kts
++++ b/paper-server/build.gradle.kts
+@@ -9,7 +_,7 @@
+     `maven-publish`
+     idea
+     id("io.papermc.paperweight.core")
+-    id("io.papermc.paperweight.paper-checkstyle")
++    //id("io.papermc.paperweight.paper-checkstyle") // Velvety - I don't use checkstyle
+     id("io.papermc.fill.gradle") version "1.0.14"
+     id("xyz.jpenilla.run-paper") version "3.2.0" apply false
+ }
+@@ -25,14 +_,27 @@
+     minecraftVersion = providers.gradleProperty("mcVersion")
+     gitFilePatches = false
+ 
++    // Velvety start - Rebrand
++    val velvety = forks.register("velvety") {
++        upstream.patchDir("paperServer") {
++            upstreamPath = "paper-server"
++            excludes = setOf("src/minecraft", "patches", "build.gradle.kts")
++            patchesDir = rootDirectory.dir("velvety-server/paper-patches")
++            outputDir = rootDirectory.dir("paper-server")
++        }
++    }
++
++    activeFork = velvety
++    // Velvety end - Rebrand
++
+     //updatingMinecraft {
+     //    oldPaperCommit = "26e0e6344fe7625e70cdf32b89e7aea11d6fb3b2"
+     //}
+ }
+ 
+-paperCheckstyle {
++/*paperCheckstyle { // Velvety start - I don't use checkstyle
+     directoriesToSkipFile = layout.projectDirectory.file(".checkstyle/ignored_directories.txt")
+-}
++}*/ // Velvety end - I don't use checkstyle
+ 
+ tasks.generateDevelopmentBundle {
+     libraryRepositories.addAll(
+@@ -111,7 +_,7 @@
+ }
+ 
+ dependencies {
+-    implementation(project(":paper-api"))
++    implementation(project(":velvety-api")) // Velvety - Rebrand
+     implementation(platform("ca.spottedleaf.leafpile:bom:1.3.3"))
+     implementation("ca.spottedleaf.leafpile:common")
+     implementation("ca.spottedleaf.leafpile:concurrentutil")
+@@ -159,21 +_,21 @@
+         val git = Git(rootProject.layout.projectDirectory.path)
+         val mcVersion = rootProject.providers.gradleProperty("mcVersion").get()
+         val build = System.getenv("BUILD_NUMBER") ?: null
+-        val buildTime = providers.environmentVariable("BUILD_STARTED_AT").map(Instant::parse).orElse(Instant.EPOCH).get()
++        val buildTime = providers.environmentVariable("BUILD_STARTED_AT").map(Instant::parse).orElse(Instant.now()).get() // Velvety - Rebrand
+         val gitHash = git.exec(providers, "rev-parse", "--short=7", "HEAD").get().trim()
+         val implementationVersion = "$mcVersion-${build ?: "DEV"}-$gitHash"
+         val date = git.exec(providers, "show", "-s", "--format=%ci", gitHash).get().trim()
+         val gitBranch = git.exec(providers, "rev-parse", "--abbrev-ref", "HEAD").get().trim()
+         attributes(
+             "Main-Class" to "org.bukkit.craftbukkit.Main",
+-            "Implementation-Title" to "Paper",
++            "Implementation-Title" to "Velvety", // Velvety - Rebrand
+             "Implementation-Version" to implementationVersion,
+             "Implementation-Vendor" to date,
+-            "Specification-Title" to "Paper",
++            "Specification-Title" to "Velvety", // Velvety - Rebrand
+             "Specification-Version" to project.version,
+-            "Specification-Vendor" to "Paper Team",
+-            "Brand-Id" to "papermc:paper",
+-            "Brand-Name" to "Paper",
++            "Specification-Vendor" to "Velvety Team", // Velvety - Rebrand
++            "Brand-Id" to "velvetymc:velvety", // Velvety - Rebrand
++            "Brand-Name" to "Velvety", // Velvety - Rebrand
+             "Build-Number" to (build ?: ""),
+             "Build-Time" to buildTime.toString(),
+             "Git-Branch" to gitBranch,
+@@ -228,7 +_,7 @@
+     )
+ }
+ 
+-val generatedDir: java.nio.file.Path = layout.projectDirectory.dir("src/generated/java").asFile.toPath()
++val generatedDir: java.nio.file.Path = layout.projectDirectory.dir("../paper-server/src/generated/java").asFile.toPath() // Velvety - Rebrand
+ idea {
+     module {
+         generatedSourceDirs.add(generatedDir.toFile())
+@@ -238,6 +_,20 @@
+     main {
+         java {
+             srcDir(generatedDir)
++            // Velvety start - Rebrand
++            srcDir(file("../paper-server/src/main/java"))
++        }
++        resources {
++            srcDir(file("../paper-server/src/main/resources"))
++        }
++    }
++    test {
++        java {
++            srcDir(file("../paper-server/src/test/java"))
++        }
++        resources {
++            srcDir(file("../paper-server/src/test/resources"))
++            // Velvety end - Rebrand
+         }
+     }
+ }
+@@ -301,7 +_,7 @@
+     mainClass.set(null as String?)
+ }
+ 
+-fill {
++/*fill { // Velvety start - I don't use fill
+     project("paper")
+     versionFamily(paperweight.minecraftVersion.map { it.split(".", "-").takeWhile { part -> part.toIntOrNull() != null }.take(2).joinToString(".") })
+     version(paperweight.minecraftVersion)
+@@ -316,4 +_,4 @@
+             }
+         }
+     }
+-}
++}*/ // Velvety end - I don't use fill
