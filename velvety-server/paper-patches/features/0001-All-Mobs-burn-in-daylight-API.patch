@@ -1,0 +1,92 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kacimiamine <contact@kacimiamine.com>
+Date: Mon, 28 Dec 2026 17:29:20 +0100
+Subject: [PATCH] All Mobs burn in daylight API
+
+
+diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftAbstractSkeleton.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftAbstractSkeleton.java
+index 879f57922cc04b553328fa1fe2f83afb4663db0b..445e8a22e5a48bffdc716c65874c3691af317c58 100644
+--- a/src/main/java/org/bukkit/craftbukkit/entity/CraftAbstractSkeleton.java
++++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftAbstractSkeleton.java
+@@ -22,11 +22,11 @@ public abstract class CraftAbstractSkeleton extends CraftMonster implements Abst
+ 
+     @Override
+     public boolean shouldBurnInDay() {
+-        return getHandle().shouldBurnInDay();
++        return super.burnsInDaylight(); // Velvety - All Mobs burn in daylight API
+     }
+ 
+     @Override
+     public void setShouldBurnInDay(boolean shouldBurnInDay) {
+-        getHandle().setShouldBurnInDay(shouldBurnInDay);
++        super.setBurnInDaylightOverride(shouldBurnInDay == this.getHandle().is(net.minecraft.tags.EntityTypeTags.BURN_IN_DAYLIGHT) ? net.kyori.adventure.util.TriState.NOT_SET : net.kyori.adventure.util.TriState.byBoolean(shouldBurnInDay)); // Velvety - All Mobs burn in daylight API
+     }
+ }
+diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftMob.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftMob.java
+index 8d57af40aa1326eabb51eff2babbcc8558d00474..db5e429055b6019a2e7d2ed00f5eedc73dbddc65 100644
+--- a/src/main/java/org/bukkit/craftbukkit/entity/CraftMob.java
++++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftMob.java
+@@ -211,4 +211,22 @@ public abstract class CraftMob extends CraftLivingEntity implements Mob, io.pape
+         this.getHandle().persistenceRequired = persistent;
+     }
+ 
++    // Velvety start - All Mobs burn in daylight API
++    @Override
++    public boolean burnsInDaylight() {
++        net.minecraft.world.entity.Mob handle = this.getHandle();
++        return handle.burnsInDaylightOverride.toBooleanOrElse(handle.is(net.minecraft.tags.EntityTypeTags.BURN_IN_DAYLIGHT));
++    }
++
++    @Override
++    public TriState getBurnInDaylightOverride() {
++        return this.getHandle().burnsInDaylightOverride;
++    }
++
++    @Override
++    public void setBurnInDaylightOverride(final TriState state) {
++        Preconditions.checkArgument(state != null, "TriState cannot be null");
++        this.getHandle().burnsInDaylightOverride = state;
++    }
++    // Velvety end - All Mobs burn in daylight API
+ }
+diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftPhantom.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftPhantom.java
+index db0e625d8ba721b0ad6913fe4a11ed8eb939d344..2956f466733845d1522cd492d9d416450c4c022f 100644
+--- a/src/main/java/org/bukkit/craftbukkit/entity/CraftPhantom.java
++++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftPhantom.java
+@@ -35,12 +35,12 @@ public class CraftPhantom extends CraftMob implements Phantom, CraftEnemy {
+ 
+     @Override
+     public boolean shouldBurnInDay() {
+-        return this.getHandle().shouldBurnInDay;
++        return super.burnsInDaylight(); // Velvety - All Mobs burn in daylight API
+     }
+ 
+     @Override
+     public void setShouldBurnInDay(boolean shouldBurnInDay) {
+-        this.getHandle().shouldBurnInDay = shouldBurnInDay;
++        super.setBurnInDaylightOverride(shouldBurnInDay == this.getHandle().is(net.minecraft.tags.EntityTypeTags.BURN_IN_DAYLIGHT) ? net.kyori.adventure.util.TriState.NOT_SET : net.kyori.adventure.util.TriState.byBoolean(shouldBurnInDay)); // Velvety - All Mobs burn in daylight API
+     }
+ 
+     @Override
+diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftZombie.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftZombie.java
+index 056f0ebc8f2eabae22ed2e80f6f6ff6eb18973dc..95e85329efd1bc1255ea68db2281d81deb14df3f 100644
+--- a/src/main/java/org/bukkit/craftbukkit/entity/CraftZombie.java
++++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftZombie.java
+@@ -100,7 +100,7 @@ public class CraftZombie extends CraftMonster implements Zombie {
+ 
+     @Override
+     public boolean shouldBurnInDay() {
+-        return this.getHandle().isSunSensitive();
++        return super.burnsInDaylight(); // Velvety - All Mobs burn in daylight API
+     }
+ 
+     @Override
+@@ -115,7 +115,7 @@ public class CraftZombie extends CraftMonster implements Zombie {
+ 
+     @Override
+     public void setShouldBurnInDay(boolean shouldBurnInDay) {
+-        this.getHandle().setShouldBurnInDay(shouldBurnInDay);
++        super.setBurnInDaylightOverride(shouldBurnInDay == this.getHandle().is(net.minecraft.tags.EntityTypeTags.BURN_IN_DAYLIGHT) ? net.kyori.adventure.util.TriState.NOT_SET : net.kyori.adventure.util.TriState.byBoolean(shouldBurnInDay)); // Velvety - All Mobs burn in daylight API
+     }
+ 
+     @Override

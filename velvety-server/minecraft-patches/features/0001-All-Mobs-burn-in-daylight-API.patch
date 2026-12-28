@@ -1,0 +1,206 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kacimiamine <contact@kacimiamine.com>
+Date: Mon, 28 Dec 2026 17:29:15 +0100
+Subject: [PATCH] All Mobs burn in daylight API
+
+
+diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
+index 01a65063090515088670446c8c2efc6afad0ec84..929033a993eef6c2d1600c44df6b2f88558ca476 100644
+--- a/net/minecraft/world/entity/Mob.java
++++ b/net/minecraft/world/entity/Mob.java
+@@ -158,6 +158,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+     private int homeRadius = -1;
+     public boolean aware = true; // CraftBukkit
+     public net.kyori.adventure.util.TriState despawnInPeacefulOverride = net.kyori.adventure.util.TriState.NOT_SET; // Paper - allow changing despawnInPeaceful
++    public net.kyori.adventure.util.TriState burnsInDaylightOverride = net.kyori.adventure.util.TriState.NOT_SET; // Velvety - All Mobs burn in daylight API
+ 
+     protected Mob(final EntityType<? extends Mob> type, final Level level) {
+         super(type, level);
+@@ -478,6 +479,12 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+             output.putString("Paper.DespawnInPeacefulOverride", this.despawnInPeacefulOverride.name());
+         }
+         // Paper end - allow changing despawnInPeaceful
++
++        // Velvety start - All Mobs burn in daylight API
++        if (this.burnsInDaylightOverride != net.kyori.adventure.util.TriState.NOT_SET) {
++            output.putString("Velvety.BurnsInDaylightOverride", this.burnsInDaylightOverride.name());
++        }
++        // Velvety end - All Mobs burn in daylight API
+     }
+ 
+     @Override
+@@ -506,6 +513,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+         this.setNoAi(input.getBooleanOr("NoAI", false));
+         this.aware = input.getBooleanOr("Bukkit.Aware", true); // CraftBukkit
+         this.despawnInPeacefulOverride = input.read("Paper.DespawnInPeacefulOverride", io.papermc.paper.util.PaperCodecs.TRI_STATE_CODEC).orElse(net.kyori.adventure.util.TriState.NOT_SET); // Paper - allow changing despawnInPeaceful
++        this.burnsInDaylightOverride = input.read("Velvety.BurnsInDaylightOverride", io.papermc.paper.util.PaperCodecs.TRI_STATE_CODEC).orElse(net.kyori.adventure.util.TriState.NOT_SET); // Velvety - All Mobs burn in daylight API
+     }
+ 
+     @Override
+@@ -554,7 +562,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+     @Override
+     public void aiStep() {
+         super.aiStep();
+-        if (this.is(EntityTypeTags.BURN_IN_DAYLIGHT)) {
++        if (this.burnsInDaylightOverride.toBooleanOrElse(this.is(EntityTypeTags.BURN_IN_DAYLIGHT))) { // Velvety - All Mobs burn in daylight API
+             this.burnUndead();
+         }
+ 
+diff --git a/net/minecraft/world/entity/monster/Phantom.java b/net/minecraft/world/entity/monster/Phantom.java
+index 8290ff235aa1f8210dd795d9885d7046e2a42765..383c0c5c650520bd9dc09f7cbfcd447ea61d2491 100644
+--- a/net/minecraft/world/entity/monster/Phantom.java
++++ b/net/minecraft/world/entity/monster/Phantom.java
+@@ -51,7 +51,7 @@ public class Phantom extends Mob implements Enemy {
+     private Phantom.AttackPhase attackPhase = Phantom.AttackPhase.CIRCLE;
+     // Paper start
+     public java.util.@Nullable UUID spawningEntity;
+-    public boolean shouldBurnInDay = true;
++    //public boolean shouldBurnInDay = true; // Velvety - All Mobs burn in daylight API
+     // Paper end
+ 
+     public Phantom(final EntityType<? extends Phantom> type, final Level level) {
+@@ -134,10 +134,10 @@ public class Phantom extends Mob implements Enemy {
+     }
+ 
+     // Paper start
+-    @Override
++    /*@Override // Velvety start - All Mobs burn in daylight API
+     public boolean isSunBurnTick() {
+         return this.shouldBurnInDay && super.isSunBurnTick();
+-    }
++    }*/ // Velvety end - All Mobs burn in daylight API
+     // Paper end
+ 
+     @Override
+@@ -170,7 +170,7 @@ public class Phantom extends Mob implements Enemy {
+         this.setPhantomSize(input.getIntOr("size", 0));
+         // Paper start
+         this.spawningEntity = input.read("Paper.SpawningEntity", net.minecraft.core.UUIDUtil.CODEC).orElse(null);
+-        this.shouldBurnInDay = input.getBooleanOr("Paper.ShouldBurnInDay", true);
++        //this.shouldBurnInDay = input.getBooleanOr("Paper.ShouldBurnInDay", true); // Velvety - All Mobs burn in daylight API
+         // Paper end
+     }
+ 
+@@ -181,7 +181,7 @@ public class Phantom extends Mob implements Enemy {
+         output.putInt("size", this.getPhantomSize());
+         // Paper start
+         output.storeNullable("Paper.SpawningEntity", net.minecraft.core.UUIDUtil.CODEC, this.spawningEntity);
+-        output.putBoolean("Paper.ShouldBurnInDay", this.shouldBurnInDay);
++        //output.putBoolean("Paper.ShouldBurnInDay", this.shouldBurnInDay); // Velvety - All Mobs burn in daylight API
+         // Paper end
+     }
+ 
+diff --git a/net/minecraft/world/entity/monster/skeleton/AbstractSkeleton.java b/net/minecraft/world/entity/monster/skeleton/AbstractSkeleton.java
+index 6a4d65bc23e4fddfffe0bd8e199f88f0831671c4..f9e014ba87e0faf4b5c154ce6de54a1405736ec6 100644
+--- a/net/minecraft/world/entity/monster/skeleton/AbstractSkeleton.java
++++ b/net/minecraft/world/entity/monster/skeleton/AbstractSkeleton.java
+@@ -66,7 +66,7 @@ public abstract class AbstractSkeleton extends Monster implements RangedAttackMo
+             AbstractSkeleton.this.setAggressive(true);
+         }
+     };
+-    private boolean shouldBurnInDay = true; // Paper - shouldBurnInDay API
++    //private boolean shouldBurnInDay = true; // Paper - shouldBurnInDay API // Velvety - All Mobs burn in daylight API
+ 
+     protected AbstractSkeleton(final EntityType<? extends AbstractSkeleton> type, final Level level) {
+         super(type, level);
+@@ -92,7 +92,7 @@ public abstract class AbstractSkeleton extends Monster implements RangedAttackMo
+     }
+ 
+     // Paper start - shouldBurnInDay API
+-    public boolean shouldBurnInDay() {
++    /*public boolean shouldBurnInDay() { // Velvety start - All Mobs burn in daylight API
+         return this.shouldBurnInDay;
+     }
+ 
+@@ -103,7 +103,7 @@ public abstract class AbstractSkeleton extends Monster implements RangedAttackMo
+     @Override
+     public boolean isSunBurnTick() {
+         return this.shouldBurnInDay && super.isSunBurnTick();
+-    }
++    }*/ // Velvety end - All Mobs burn in daylight API
+     // Paper end - shouldBurnInDay API
+ 
+     @Override
+@@ -228,7 +228,7 @@ public abstract class AbstractSkeleton extends Monster implements RangedAttackMo
+     protected void readAdditionalSaveData(final ValueInput input) {
+         super.readAdditionalSaveData(input);
+         this.reassessWeaponGoal();
+-        this.shouldBurnInDay = input.getBooleanOr("Paper.ShouldBurnInDay", true); // Paper - shouldBurnInDay API
++        //this.shouldBurnInDay = input.getBooleanOr("Paper.ShouldBurnInDay", true); // Paper - shouldBurnInDay API // Velvety - All Mobs burn in daylight API
+     }
+ 
+     // Paper start - silent equipping
+@@ -254,7 +254,7 @@ public abstract class AbstractSkeleton extends Monster implements RangedAttackMo
+     @Override
+     protected void addAdditionalSaveData(final net.minecraft.world.level.storage.ValueOutput output) {
+         super.addAdditionalSaveData(output);
+-        output.putBoolean("Paper.ShouldBurnInDay", this.shouldBurnInDay);
++        //output.putBoolean("Paper.ShouldBurnInDay", this.shouldBurnInDay); // Velvety - All Mobs burn in daylight API
+     }
+     // Paper end - shouldBurnInDay API
+ }
+diff --git a/net/minecraft/world/entity/monster/zombie/Husk.java b/net/minecraft/world/entity/monster/zombie/Husk.java
+index bac8fc7e61c088b0da7c79a941f2b54b005dce44..e7a6b51c1783a5a9371340c3dc3813b3148526d5 100644
+--- a/net/minecraft/world/entity/monster/zombie/Husk.java
++++ b/net/minecraft/world/entity/monster/zombie/Husk.java
+@@ -38,10 +38,10 @@ public class Husk extends Zombie {
+         super(type, level);
+     }
+ 
+-    @Override
++    /*@Override // Velvety start - All Mobs burn in daylight API
+     public boolean isSunSensitive() {
+         return false;
+-    }
++    }*/ // Velvety end - All Mobs burn in daylight API
+ 
+     @Override
+     public SoundEvent getAmbientSound() {
+diff --git a/net/minecraft/world/entity/monster/zombie/Zombie.java b/net/minecraft/world/entity/monster/zombie/Zombie.java
+index 1167ecd07465f311ce9dbdded91bc50613da05f4..d53122a8640f44107775c033d3787ea81397563e 100644
+--- a/net/minecraft/world/entity/monster/zombie/Zombie.java
++++ b/net/minecraft/world/entity/monster/zombie/Zombie.java
+@@ -103,7 +103,7 @@ public class Zombie extends Monster {
+     private static final boolean DEFAULT_CAN_BREAK_DOORS = false;
+     private final BreakDoorGoal breakDoorGoal; // Paper - move down
+     private boolean canBreakDoors = false;
+-    private boolean shouldBurnInDay = true; // Paper - Add more Zombie API
++    //private boolean shouldBurnInDay = true; // Paper - Add more Zombie API // Velvety - All Mobs burn in daylight API
+     public final ConversionTracker<Zombie> drowningTracker = new ConversionTracker<>(
+         this,
+         DATA_DROWNED_CONVERSION_ID,
+@@ -305,14 +305,14 @@ public class Zombie extends Monster {
+         // CraftBukkit end
+     }
+ 
+-    public boolean isSunSensitive() {
++    /*public boolean isSunSensitive() { // Velvety start - All Mobs burn in daylight API
+         return this.shouldBurnInDay; // Paper - Add more Zombie API
+     }
+ 
+     // Paper start - Add more Zombie API
+     public void setShouldBurnInDay(boolean shouldBurnInDay) {
+         this.shouldBurnInDay = shouldBurnInDay;
+-    }
++    }*/ // Velvety end - All Mobs burn in daylight API
+     // Paper end - Add more Zombie API
+ 
+     @Override
+@@ -458,7 +458,7 @@ public class Zombie extends Monster {
+         super.addAdditionalSaveData(output);
+         output.putBoolean("IsBaby", this.isBaby());
+         output.putBoolean("CanBreakDoors", this.canBreakDoors());
+-        output.putBoolean("Paper.ShouldBurnInDay", this.shouldBurnInDay); // Paper - Add more Zombie API
++        //output.putBoolean("Paper.ShouldBurnInDay", this.shouldBurnInDay); // Paper - Add more Zombie API // Velvety - All Mobs burn in daylight API
+         if (this.convertsInWater()) {
+             this.drowningTracker.addAdditionalSaveData(output);
+         }
+@@ -473,7 +473,7 @@ public class Zombie extends Monster {
+         super.readAdditionalSaveData(input);
+         this.setBaby(input.getBooleanOr("IsBaby", false));
+         this.setCanBreakDoors(input.getBooleanOr("CanBreakDoors", false));
+-        this.shouldBurnInDay = input.getBooleanOr("Paper.ShouldBurnInDay", true); // Paper - Add more Zombie API
++        //this.shouldBurnInDay = input.getBooleanOr("Paper.ShouldBurnInDay", true); // Paper - Add more Zombie API // Velvety - All Mobs burn in daylight API
+         if (this.convertsInWater()) {
+             this.drowningTracker.readAdditionalSaveData(input);
+         }

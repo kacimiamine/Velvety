@@ -1,0 +1,108 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kacimiamine <contact@kacimiamine.com>
+Date: Mon, 28 Dec 2026 17:29:17 +0100
+Subject: [PATCH] All Mobs burn in daylight API
+
+
+diff --git a/src/main/java/org/bukkit/entity/AbstractSkeleton.java b/src/main/java/org/bukkit/entity/AbstractSkeleton.java
+index fbd0e768190efbb20ef63b5c3a100e8006f2b9df..cebbb330da0f9dcee76b6ab89d68ddee5fd95c6a 100644
+--- a/src/main/java/org/bukkit/entity/AbstractSkeleton.java
++++ b/src/main/java/org/bukkit/entity/AbstractSkeleton.java
+@@ -40,7 +40,9 @@ public interface AbstractSkeleton extends Monster, com.destroystokyo.paper.entit
+      * immunity.
+      *
+      * @return True if skeleton will burn in sunlight
++     * @deprecated All mobs can now burn in daylight, See {@link Mob#getBurnInDaylightOverride()}
+      */
++    @Deprecated(since = "26.4") // Velvety - All Mobs burn in daylight API
+     boolean shouldBurnInDay();
+ 
+     /**
+@@ -49,7 +51,9 @@ public interface AbstractSkeleton extends Monster, com.destroystokyo.paper.entit
+      * immunity.
+      *
+      * @param shouldBurnInDay True to burn in sunlight
++     * @deprecated All mobs can now burn in daylight, See {@link Mob#setBurnInDaylightOverride(net.kyori.adventure.util.TriState)} ()}
+      */
++    @Deprecated(since = "26.4") // Velvety - All Mobs burn in daylight API
+     void setShouldBurnInDay(boolean shouldBurnInDay);
+     // Paper end
+ }
+diff --git a/src/main/java/org/bukkit/entity/Mob.java b/src/main/java/org/bukkit/entity/Mob.java
+index 92344775284a9797a26c54a13c4ca6568c4cc22b..7617efcf9dcde790b54491b49bf9568a12f711cb 100644
+--- a/src/main/java/org/bukkit/entity/Mob.java
++++ b/src/main/java/org/bukkit/entity/Mob.java
+@@ -283,4 +283,27 @@ public interface Mob extends LivingEntity, Lootable, Leashable {
+      * @return the amount of experience the mob will possibly drop
+      */
+     int getPossibleExperienceReward();
++
++    // Velvety start - All Mobs burn in daylight API
++    /**
++     * Checks whether this mob burns in daylight.
++     *
++     * @return true if this mob burns in daylight
++     */
++    boolean burnsInDaylight();
++
++    /**
++     * Gets whether this mob burns in daylight, regardless of its default behavior.
++     *
++     * @return {@link TriState#TRUE} to burn, {@link TriState#FALSE} to prevent burning, or {@link TriState#NOT_SET} to use the default behavior
++     */
++    TriState getBurnInDaylightOverride();
++
++    /**
++     * Overrides whether this mob burns in daylight.
++     *
++     * @param state {@link TriState#TRUE} to burn, {@link TriState#FALSE} to prevent burning, or {@link TriState#NOT_SET} to use the default behavior
++     */
++    void setBurnInDaylightOverride(TriState state);
++    // Velvety end - All Mobs burn in daylight API
+ }
+diff --git a/src/main/java/org/bukkit/entity/Phantom.java b/src/main/java/org/bukkit/entity/Phantom.java
+index ff8b73ca83ef830e1003465715c9203f046535c1..a870be0d4d35e45f1e7ff0eff3485b4788c96baa 100644
+--- a/src/main/java/org/bukkit/entity/Phantom.java
++++ b/src/main/java/org/bukkit/entity/Phantom.java
+@@ -31,14 +31,18 @@ public interface Phantom extends Flying, Enemy {
+      * Check if this phantom will burn in the sunlight
+      *
+      * @return True if phantom will burn in sunlight
++     * @deprecated All mobs can now burn in daylight, See {@link Mob#getBurnInDaylightOverride()}
+      */
++    @Deprecated(since = "26.4") // Velvety - All Mobs burn in daylight API
+     public boolean shouldBurnInDay();
+ 
+     /**
+      * Set if this phantom should burn in the sunlight
+      *
+      * @param shouldBurnInDay True to burn in sunlight
++     * @deprecated All mobs can now burn in daylight, See {@link Mob#setBurnInDaylightOverride(net.kyori.adventure.util.TriState)} ()}
+      */
++    @Deprecated(since = "26.4") // Velvety - All Mobs burn in daylight API
+     public void setShouldBurnInDay(boolean shouldBurnInDay);
+ 
+     /**
+diff --git a/src/main/java/org/bukkit/entity/Zombie.java b/src/main/java/org/bukkit/entity/Zombie.java
+index 871fa5c0f9fb42a3879ddfcc8795d74924454c93..a499737b29c2c4731423d1cbb86a17ae284d3514 100644
+--- a/src/main/java/org/bukkit/entity/Zombie.java
++++ b/src/main/java/org/bukkit/entity/Zombie.java
+@@ -153,14 +153,18 @@ public interface Zombie extends Monster, Ageable {
+      * Check if this zombie will burn in the sunlight
+      *
+      * @return True if zombie will burn in sunlight
++     * @deprecated All mobs can now burn in daylight, See {@link Mob#getBurnInDaylightOverride()}
+      */
++    @Deprecated(since = "26.4")// Velvety - All Mobs burn in daylight API
+     boolean shouldBurnInDay();
+ 
+     /**
+      * Set if this zombie should burn in the sunlight
+      *
+      * @param shouldBurnInDay True to burn in sunlight
++     * @deprecated All mobs can now burn in daylight, See {@link Mob#setBurnInDaylightOverride(net.kyori.adventure.util.TriState)} ()}
+      */
++    @Deprecated(since = "26.4") // Velvety - All Mobs burn in daylight API
+     void setShouldBurnInDay(boolean shouldBurnInDay);
+ 
+     /**
