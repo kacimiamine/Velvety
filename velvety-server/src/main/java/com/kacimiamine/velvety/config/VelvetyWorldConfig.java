@@ -68,4 +68,13 @@ public class VelvetyWorldConfig extends ConfigPart {
             VelvetyConfig.LOGGER.error("Could not save {}", this.worldConfigFile.getName(), ex);
         }
     }
+
+    public Blocks blocks = new Blocks();
+    public static class Blocks extends ConfigPart {
+
+        public Leaves leaves = new Leaves();
+        public static class Leaves extends ConfigPart {
+            public boolean instantDecay = false;
+        }
+    }
 }

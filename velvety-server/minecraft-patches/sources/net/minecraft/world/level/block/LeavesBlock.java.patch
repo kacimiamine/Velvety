@@ -1,0 +1,23 @@
+--- a/net/minecraft/world/level/block/LeavesBlock.java
++++ b/net/minecraft/world/level/block/LeavesBlock.java
+@@ -63,6 +_,12 @@
+ 
+     @Override
+     protected void randomTick(final BlockState state, final ServerLevel level, final BlockPos pos, final RandomSource random) {
++        // Velvety start - Leaves instant decay
++        if (!level.velvetyConfig.blocks.leaves.instantDecay) this.checkDecay(state, level, pos);
++    }
++
++    private void checkDecay(final BlockState state, final ServerLevel level, final BlockPos pos) {
++        // Velvety end - Leaves instant decay
+         if (this.decaying(state)) {
+             // CraftBukkit start
+             org.bukkit.event.block.LeavesDecayEvent event = new org.bukkit.event.block.LeavesDecayEvent(org.bukkit.craftbukkit.block.CraftBlock.at(level, pos));
+@@ -87,6 +_,7 @@
+         if (newState != state) {
+             level.setBlockAndUpdate(pos, newState);
+         }
++        if (level.velvetyConfig.blocks.leaves.instantDecay) this.checkDecay(state, level, pos); // Velvety - Leaves instant decay
+     }
+ 
+     @Override
