@@ -1,0 +1,26 @@
+--- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
++++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
+@@ -437,6 +_,7 @@
+         this.warningState = deprecatedVerbose == null ? WarningState.DEFAULT : deprecatedVerbose ? WarningState.ON : WarningState.OFF;
+         TicketType.PLUGIN_TYPE_TIMEOUT = config.chunkSystem.pluginLoadedChunkTimeout;
+         this.minimumAPI = ApiVersion.getOrCreateVersion(config.misc.minimumApi);
++        com.kacimiamine.velvety.config.VelvetyConfig.init((File) this.console.options.valueOf("velvety-settings-directory")); // Velvety - Velvety config
+         for (final ServerLevel world : this.console.getAllLevels()) {
+             for (final SpawnCategory spawnCategory : SpawnCategory.values()) {
+                 if (CraftSpawnCategory.isValidForLimits(spawnCategory)) {
+@@ -445,6 +_,7 @@
+                     world.getWorld().setSpawnLimit(spawnCategory, world.paperConfig().entities.spawning.spawnLimits.getInt(category));
+                 }
+             }
++            world.velvetyConfig.init(); // Velvety - Velvety config
+         }
+     }
+ 
+@@ -928,6 +_,7 @@
+         this.reloadData();
+         io.papermc.paper.command.PaperCommands.registerCommands(this.console); // Paper
+         this.spark.registerCommandBeforePlugins(this); // Paper - spark
++        com.kacimiamine.velvety.config.VelvetyConfig.registerCommands(); // Velvety - Velvety config
+         this.overrideAllCommandBlockCommands = this.commandsConfiguration.getStringList("command-block-overrides").contains("*");
+         this.ignoreVanillaPermissions = this.commandsConfiguration.getBoolean("ignore-vanilla-permissions");
+ 
