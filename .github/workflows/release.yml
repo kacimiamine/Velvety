@@ -1,0 +1,70 @@
+name: Release
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "ver/**"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, '[release]')
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup-patching
+
+      - name: Get Properties
+        run: |
+          MC_VERSION=$(grep '^mcVersion=' gradle.properties | cut -d'=' -f2)
+          BUILD_NUMBER=$(grep '^buildNumber=' gradle.properties | cut -d'=' -f2)
+          CHANNEL=$(grep '^channel=' gradle.properties | cut -d'=' -f2)
+          CHANNEL=${CHANNEL,,}
+          TAG_NAME="$MC_VERSION-$BUILD_NUMBER-$CHANNEL"
+
+          cat >> "$GITHUB_ENV" <<EOF
+          MC_VERSION=$MC_VERSION
+          BUILD_NUMBER=$BUILD_NUMBER
+          CHANNEL=$CHANNEL
+          TAG_NAME=$TAG_NAME
+          EOF
+
+      - name: Create PaperclipJar
+        run: |
+          ./gradlew createPaperclipJar --stacktrace
+          mv velvety-server/build/libs/velvety-paperclip-$MC_VERSION.build.$BUILD_NUMBER-$CHANNEL.jar velvety-$TAG_NAME.jar
+
+      - name: Generate Changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$BUILD_NUMBER" = "1" ]; then
+            echo "Initial $MC_VERSION update" > changelog.md
+          else
+            BASE_VERSION=${MC_VERSION%%-*}
+            PREV_TAG=$(git describe --tags --abbrev=0 --match="$BASE_VERSION-*" HEAD^)
+
+            gh api --paginate "repos/$GITHUB_REPOSITORY/compare/$PREV_TAG...$GITHUB_SHA?per_page=100" \
+            --jq '.commits[] | "- [`\(.sha[0:7])`](\(.html_url)) - \(.commit.message | split("\n")[0]) " + (if .author then "@\(.author.login)" else .commit.author.name end)' \
+            > changelog.md
+          fi
+
+      - name: Create Release
+        env:
+            GH_TOKEN: ${{ github.token }}
+        run: |
+            FLAGS=()
+            if [[ "$CHANNEL" != "release" ]]; then
+              FLAGS+=(--prerelease)
+            fi
+
+            gh release create "$TAG_NAME" "velvety-$TAG_NAME.jar" \
+              --target "$GITHUB_SHA" \
+              --title "$TAG_NAME" \
+              --notes-file changelog.md \
+              "${FLAGS[@]}"

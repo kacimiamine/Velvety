@@ -150,8 +150,9 @@ public class VelvetyVersionFetcher implements VersionFetcher {
     }
 
     private static int fetchDistanceFromReleases(final String mcVersion, final int buildNumber) {
+        if (mcVersion.contains("-")) return DISTANCE_UNKNOWN;
         try {
-            final HttpURLConnection connection = (HttpURLConnection) URI.create("https://api.github.com/repos/%s/releases".formatted(REPOSITORY)).toURL().openConnection();
+            final HttpURLConnection connection = (HttpURLConnection) URI.create("https://api.github.com/repos/%s/releases?per_page=100".formatted(REPOSITORY)).toURL().openConnection();
             connection.setConnectTimeout(5000);
             connection.setReadTimeout(5000);
             connection.setRequestProperty("User-Agent", USER_AGENT);
@@ -161,10 +162,15 @@ public class VelvetyVersionFetcher implements VersionFetcher {
                 int latest = buildNumber;
                 final JsonArray arr = GSON.fromJson(reader, JsonArray.class);
                 for (JsonElement element : arr.asList()) {
-                    final String[] tag = element.getAsJsonObject().get("tag_name").getAsString().split("-");
-                    final int result = compareVersions(mcVersion, tag[1]);
-                    if (result < 0) return DISTANCE_OUTDATED_VERSION;
-                    if (result == 0) latest = Math.max(latest, Integer.parseInt(tag[2]));
+                    final JsonObject release = element.getAsJsonObject();
+                    final String[] tag = release.get("tag_name").getAsString().split("-");
+                    if (tag.length != 3) continue;
+                    final int result = compareVersions(mcVersion, tag[0]);
+                    if (result < 0) {
+                        if (release.get("prerelease").getAsBoolean()) continue;
+                        return DISTANCE_OUTDATED_VERSION;
+                    }
+                    if (result == 0) latest = Math.max(latest, Integer.parseInt(tag[1]));
                 }
                 return latest - buildNumber;
             } catch (final JsonSyntaxException | NumberFormatException e) {

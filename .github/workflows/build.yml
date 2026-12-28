@@ -1,0 +1,19 @@
+name: Build
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - "ver/**"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, '[release]')
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-patching
+
+      - name: Build
+        run: ./gradlew build --stacktrace
