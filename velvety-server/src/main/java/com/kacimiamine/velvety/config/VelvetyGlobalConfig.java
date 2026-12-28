@@ -32,4 +32,9 @@ public class VelvetyGlobalConfig extends ConfigPart {
             VelvetyConfig.LOGGER.error("Could not save {}", configFile.getName(), e);
         }
     }
+
+    public Misc misc = new Misc();
+    public static class Misc extends ConfigPart {
+        public String serverModName = io.papermc.paper.ServerBuildInfo.buildInfo().brandName();
+    }
 }

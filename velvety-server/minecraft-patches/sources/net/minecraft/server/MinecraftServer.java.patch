@@ -9,3 +9,12 @@
              }
              // Paper end - Improve outdated version checking
  
+@@ -1961,7 +_,7 @@
+     }
+ 
+     public String getServerModName() {
+-        return io.papermc.paper.ServerBuildInfo.buildInfo().brandName(); // Paper
++        return com.kacimiamine.velvety.config.VelvetyGlobalConfig.get().misc.serverModName; // Paper // Velvety - Customize server mod name
+     }
+ 
+     public ServerClockManager clockManager() {
