@@ -1,6 +1,7 @@
 package com.kacimiamine.velvety.config;
 
 import net.kyori.adventure.key.Key;
+import net.kyori.adventure.util.TriState;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import java.io.File;
@@ -75,6 +76,145 @@ public class VelvetyWorldConfig extends ConfigPart {
         public Leaves leaves = new Leaves();
         public static class Leaves extends ConfigPart {
             public boolean instantDecay = false;
+        }
+    }
+
+    public Mobs mobs = new Mobs();
+    public static class Mobs extends ConfigPart {
+
+        public Bogged bogged = new Bogged();
+        public static class Bogged extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Breeze breeze = new Breeze();
+        public static class Breeze extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public CamelHusk camelHusk = new CamelHusk();
+        public static class CamelHusk extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public CaveSpider caveSpider = new CaveSpider();
+        public static class CaveSpider extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Creeper creeper = new Creeper();
+        public static class Creeper extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Drowned drowned = new Drowned();
+        public static class Drowned extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public ElderGuardian elderGuardian = new ElderGuardian();
+        public static class ElderGuardian extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Endermite endermite = new Endermite();
+        public static class Endermite extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Frostbite frostbite = new Frostbite();
+        public static class Frostbite extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Guardian guardian = new Guardian();
+        public static class Guardian extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Husk husk = new Husk();
+        public static class Husk extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Parched parched = new Parched();
+        public static class Parched extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Phantom phantom = new Phantom();
+        public static class Phantom extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Silverfish silverfish = new Silverfish();
+        public static class Silverfish extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Skeleton skeleton = new Skeleton();
+        public static class Skeleton extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public SkeletonHorse skeletonHorse = new SkeletonHorse();
+        public static class SkeletonHorse extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Slime slime = new Slime();
+        public static class Slime extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public SnowGolem snowGolem = new SnowGolem();
+        public static class SnowGolem extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Spider spider = new Spider();
+        public static class Spider extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Stray stray = new Stray();
+        public static class Stray extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public SulfurCube sulfurCube = new SulfurCube();
+        public static class SulfurCube extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Vex vex = new Vex();
+        public static class Vex extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Witch witch = new Witch();
+        public static class Witch extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public Zombie zombie = new Zombie();
+        public static class Zombie extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public ZombieHorse zombieHorse = new ZombieHorse();
+        public static class ZombieHorse extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public ZombieNautilus zombieNautilus = new ZombieNautilus();
+        public static class ZombieNautilus extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
+        }
+
+        public ZombieVillager zombieVillager = new ZombieVillager();
+        public static class ZombieVillager extends ConfigPart {
+            public TriState burnsInDaylightOverride = TriState.NOT_SET;
         }
     }
 }

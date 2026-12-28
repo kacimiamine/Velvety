@@ -1,0 +1,330 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kacimiamine <contact@kacimiamine.com>
+Date: Mon, 28 Dec 2026 18:26:37 +0100
+Subject: [PATCH] More mobs burn in daylight
+
+
+diff --git a/net/minecraft/world/entity/animal/camel/CamelHusk.java b/net/minecraft/world/entity/animal/camel/CamelHusk.java
+index db39813d4e698d8e2cda433c17ac5d403e915ffd..e500bb08b403d086154da57eaae187ee296c35bb 100644
+--- a/net/minecraft/world/entity/animal/camel/CamelHusk.java
++++ b/net/minecraft/world/entity/animal/camel/CamelHusk.java
+@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
+ public class CamelHusk extends Camel {
+     public CamelHusk(final EntityType<? extends Camel> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.camelHusk.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/animal/equine/SkeletonHorse.java b/net/minecraft/world/entity/animal/equine/SkeletonHorse.java
+index 71da9124581c7f5a7a9cdd35f9629397fba75668..c82057c9c0b60d9b7d73c8a8a0b0e4f5b2c04013 100644
+--- a/net/minecraft/world/entity/animal/equine/SkeletonHorse.java
++++ b/net/minecraft/world/entity/animal/equine/SkeletonHorse.java
+@@ -42,6 +42,7 @@ public class SkeletonHorse extends AbstractHorse {
+ 
+     public SkeletonHorse(final EntityType<? extends SkeletonHorse> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.skeletonHorse.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     public static AttributeSupplier.Builder createAttributes() {
+diff --git a/net/minecraft/world/entity/animal/equine/ZombieHorse.java b/net/minecraft/world/entity/animal/equine/ZombieHorse.java
+index 09c0ec915408ea35b4644d9c7ab20efd90a705c8..a6a8c51ca9b66cbd5680cf535b11e5e80627fb40 100644
+--- a/net/minecraft/world/entity/animal/equine/ZombieHorse.java
++++ b/net/minecraft/world/entity/animal/equine/ZombieHorse.java
+@@ -48,6 +48,7 @@ public class ZombieHorse extends AbstractHorse {
+ 
+     public ZombieHorse(final EntityType<? extends ZombieHorse> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.zombieHorse.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     public static AttributeSupplier.Builder createAttributes() {
+diff --git a/net/minecraft/world/entity/animal/golem/SnowGolem.java b/net/minecraft/world/entity/animal/golem/SnowGolem.java
+index 1ecaf0e014ff88b67e3e99c7081358d7aff0a4d1..ddc24f50e4b4cdba2c613e8684dd2c916a4b0310 100644
+--- a/net/minecraft/world/entity/animal/golem/SnowGolem.java
++++ b/net/minecraft/world/entity/animal/golem/SnowGolem.java
+@@ -49,6 +49,7 @@ public class SnowGolem extends AbstractGolem implements RangedAttackMob, Shearab
+ 
+     public SnowGolem(final EntityType<? extends SnowGolem> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.snowGolem.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/animal/nautilus/ZombieNautilus.java b/net/minecraft/world/entity/animal/nautilus/ZombieNautilus.java
+index 60ab0dbbbd33aaafdae76bb8b4943f6a09d2d9a3..86eba1c22ee26af156c33576c5aee026cf86f5fc 100644
+--- a/net/minecraft/world/entity/animal/nautilus/ZombieNautilus.java
++++ b/net/minecraft/world/entity/animal/nautilus/ZombieNautilus.java
+@@ -46,6 +46,7 @@ public class ZombieNautilus extends AbstractNautilus {
+ 
+     public ZombieNautilus(final EntityType<? extends ZombieNautilus> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.zombieNautilus.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     public static AttributeSupplier.Builder createAttributes() {
+diff --git a/net/minecraft/world/entity/monster/Creeper.java b/net/minecraft/world/entity/monster/Creeper.java
+index 68d731447740742992c6decc8d20da46477d4d07..50055cb99dc343c9e5dd77ae755cd594c4981f1e 100644
+--- a/net/minecraft/world/entity/monster/Creeper.java
++++ b/net/minecraft/world/entity/monster/Creeper.java
+@@ -59,6 +59,7 @@ public class Creeper extends Monster {
+ 
+     public Creeper(final EntityType<? extends Creeper> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.creeper.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/ElderGuardian.java b/net/minecraft/world/entity/monster/ElderGuardian.java
+index b3d0dc020027c626b6e9661a8d54095385c2f8b6..d7e00fb1bd3d8735eaabd3aa9510fc28f7ce4d86 100644
+--- a/net/minecraft/world/entity/monster/ElderGuardian.java
++++ b/net/minecraft/world/entity/monster/ElderGuardian.java
+@@ -30,6 +30,7 @@ public class ElderGuardian extends Guardian {
+         if (this.randomStrollGoal != null) {
+             this.randomStrollGoal.setInterval(400);
+         }
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.elderGuardian.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     public static AttributeSupplier.Builder createAttributes() {
+diff --git a/net/minecraft/world/entity/monster/Endermite.java b/net/minecraft/world/entity/monster/Endermite.java
+index 86758887e44c5da497a8a410e0f79fc376ad5bde..8960c9e7def9acb931308105a447ae41f4097163 100644
+--- a/net/minecraft/world/entity/monster/Endermite.java
++++ b/net/minecraft/world/entity/monster/Endermite.java
+@@ -34,6 +34,7 @@ public class Endermite extends Monster {
+     public Endermite(final EntityType<? extends Endermite> type, final Level level) {
+         super(type, level);
+         this.xpReward = 3;
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.endermite.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/Guardian.java b/net/minecraft/world/entity/monster/Guardian.java
+index 46771cb4d6c0ca04066670749b8249d2b62fd625..5ecd0af90a96c34690f2b002c4c2fbcdd773ddff 100644
+--- a/net/minecraft/world/entity/monster/Guardian.java
++++ b/net/minecraft/world/entity/monster/Guardian.java
+@@ -67,6 +67,7 @@ public class Guardian extends Monster {
+         this.moveControl = new Guardian.GuardianMoveControl<>(this);
+         this.clientSideTailAnimation = this.random.nextFloat();
+         this.clientSideTailAnimationO = this.clientSideTailAnimation;
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.guardian.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/Phantom.java b/net/minecraft/world/entity/monster/Phantom.java
+index 383c0c5c650520bd9dc09f7cbfcd447ea61d2491..ccbecf55eaa987a76505b38969685382efd2b3d1 100644
+--- a/net/minecraft/world/entity/monster/Phantom.java
++++ b/net/minecraft/world/entity/monster/Phantom.java
+@@ -59,6 +59,7 @@ public class Phantom extends Mob implements Enemy {
+         this.xpReward = 5;
+         this.moveControl = new Phantom.PhantomMoveControl<>(this);
+         this.lookControl = new Phantom.PhantomLookControl(this);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.phantom.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/Silverfish.java b/net/minecraft/world/entity/monster/Silverfish.java
+index 05332ed103cdf059f7d21138e74838399cb8b133..91bb2893169571215d4981e9a4bb51f1ba748fff 100644
+--- a/net/minecraft/world/entity/monster/Silverfish.java
++++ b/net/minecraft/world/entity/monster/Silverfish.java
+@@ -35,6 +35,7 @@ public class Silverfish extends Monster {
+ 
+     public Silverfish(final EntityType<? extends Silverfish> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.silverfish.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/Vex.java b/net/minecraft/world/entity/monster/Vex.java
+index 7f47299f6c55aabcd095022fa8538809abeaa023..be1dd3add7ed1510eb134486c332a609e6459aa2 100644
+--- a/net/minecraft/world/entity/monster/Vex.java
++++ b/net/minecraft/world/entity/monster/Vex.java
+@@ -58,6 +58,7 @@ public class Vex extends Monster implements TraceableEntity, OwnableEntity {
+         super(type, level);
+         this.moveControl = new Vex.VexMoveControl<>(this);
+         this.xpReward = 3;
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.vex.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/Witch.java b/net/minecraft/world/entity/monster/Witch.java
+index 5f27c2be24541f8d2402df3bdfdcecd8e33d70d0..1871240a427d04b1365a5003f77e7cd43d9d4547 100644
+--- a/net/minecraft/world/entity/monster/Witch.java
++++ b/net/minecraft/world/entity/monster/Witch.java
+@@ -56,6 +56,7 @@ public class Witch extends Raider implements RangedAttackMob {
+ 
+     public Witch(final EntityType<? extends Witch> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.witch.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/breeze/Breeze.java b/net/minecraft/world/entity/monster/breeze/Breeze.java
+index e83f00b44c411954737b953a5179468973bd8f5c..578627e731584c3427d2c6651db937e394a4cfc9 100644
+--- a/net/minecraft/world/entity/monster/breeze/Breeze.java
++++ b/net/minecraft/world/entity/monster/breeze/Breeze.java
+@@ -77,6 +77,7 @@ public class Breeze extends Monster {
+         this.setPathfindingMalus(PathType.ON_TOP_OF_DROP_DOWN, -1.0F);
+         this.setPathfindingMalus(PathType.FIRE, -1.0F);
+         this.xpReward = 10;
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.breeze.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/cubemob/Slime.java b/net/minecraft/world/entity/monster/cubemob/Slime.java
+index b387246389d95ebb932f039471b8a4dab166b40a..945806d997c4172296ae1892291f8574fd8852bb 100644
+--- a/net/minecraft/world/entity/monster/cubemob/Slime.java
++++ b/net/minecraft/world/entity/monster/cubemob/Slime.java
+@@ -31,6 +31,7 @@ import org.jspecify.annotations.Nullable;
+ public class Slime extends AbstractCubeMob implements Enemy {
+     public Slime(final EntityType<? extends Slime> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.slime.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
+index ac7c9453ba3220d2a388cdf1928c4babeaeeaedf..061c18c063744a72276ef1cb6dce66c5c04792de 100644
+--- a/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
++++ b/net/minecraft/world/entity/monster/cubemob/SulfurCube.java
+@@ -119,6 +119,7 @@ public class SulfurCube extends AbstractCubeMob implements Bucketable, Shearable
+         super(type, level);
+         this.lookControl = new SulfurCube.SulfurCubeLookControl();
+         this.moveControl = new SulfurCube.SulfurCubeMobMoveControl<>(this);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.sulfurCube.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/skeleton/Bogged.java b/net/minecraft/world/entity/monster/skeleton/Bogged.java
+index 47df201e78e2e5aa40a08dffa08bacae7a47dab8..22c03c3d543a330699d3e555b52aa58a4f87e44a 100644
+--- a/net/minecraft/world/entity/monster/skeleton/Bogged.java
++++ b/net/minecraft/world/entity/monster/skeleton/Bogged.java
+@@ -39,6 +39,7 @@ public class Bogged extends AbstractSkeleton implements Shearable {
+ 
+     public Bogged(final EntityType<? extends Bogged> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.bogged.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/skeleton/Parched.java b/net/minecraft/world/entity/monster/skeleton/Parched.java
+index 84e7f7cf9d649101710f0a0ddfa3ecd565ef90fa..7c70b15987775f65281a9a108f73a95e99d9934e 100644
+--- a/net/minecraft/world/entity/monster/skeleton/Parched.java
++++ b/net/minecraft/world/entity/monster/skeleton/Parched.java
+@@ -17,6 +17,7 @@ import org.jspecify.annotations.Nullable;
+ public class Parched extends AbstractSkeleton {
+     public Parched(final EntityType<? extends AbstractSkeleton> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.parched.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/skeleton/Skeleton.java b/net/minecraft/world/entity/monster/skeleton/Skeleton.java
+index 62645788b749d199c2883a907708ea8203a55351..b449f41ce6a05baf8d2297f2526a6059e66c08af 100644
+--- a/net/minecraft/world/entity/monster/skeleton/Skeleton.java
++++ b/net/minecraft/world/entity/monster/skeleton/Skeleton.java
+@@ -31,6 +31,7 @@ public class Skeleton extends AbstractSkeleton {
+ 
+     public Skeleton(final EntityType<? extends Skeleton> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.skeleton.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/skeleton/Stray.java b/net/minecraft/world/entity/monster/skeleton/Stray.java
+index 7d3477827e015405b72d3911037b4bb7072c0c9f..f5ab7b34540b93db4f3844e4c814af0a8eb490f4 100644
+--- a/net/minecraft/world/entity/monster/skeleton/Stray.java
++++ b/net/minecraft/world/entity/monster/skeleton/Stray.java
+@@ -15,6 +15,7 @@ import org.jspecify.annotations.Nullable;
+ public class Stray extends AbstractSkeleton {
+     public Stray(final EntityType<? extends Stray> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.stray.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/spider/CaveSpider.java b/net/minecraft/world/entity/monster/spider/CaveSpider.java
+index 5e1f910303895a6ce5332894491a7203769321e2..702e017537552e48ed5f486292a8718d6af0d747 100644
+--- a/net/minecraft/world/entity/monster/spider/CaveSpider.java
++++ b/net/minecraft/world/entity/monster/spider/CaveSpider.java
+@@ -20,6 +20,7 @@ import org.jspecify.annotations.Nullable;
+ public class CaveSpider extends Spider {
+     public CaveSpider(final EntityType<? extends CaveSpider> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.caveSpider.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     public static AttributeSupplier.Builder createCaveSpider() {
+diff --git a/net/minecraft/world/entity/monster/spider/Spider.java b/net/minecraft/world/entity/monster/spider/Spider.java
+index 5cd113153dc6294503300d7b78761e38fec9594e..255bd8a4cc0fe778d5e9b8d7271d50cfc9b143e4 100644
+--- a/net/minecraft/world/entity/monster/spider/Spider.java
++++ b/net/minecraft/world/entity/monster/spider/Spider.java
+@@ -51,6 +51,7 @@ public class Spider extends Monster {
+ 
+     public Spider(final EntityType<? extends Spider> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.spider.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/zombie/Drowned.java b/net/minecraft/world/entity/monster/zombie/Drowned.java
+index 11e240282d203de30e0e48600bba80ade96cd03b..4f593b25b2d37aca83ec0f2aa275e0fad8c59048 100644
+--- a/net/minecraft/world/entity/monster/zombie/Drowned.java
++++ b/net/minecraft/world/entity/monster/zombie/Drowned.java
+@@ -79,6 +79,7 @@ public class Drowned extends Zombie implements RangedAttackMob {
+         super(type, level);
+         this.moveControl = new Drowned.DrownedMoveControl<>(this);
+         this.setPathfindingMalus(PathType.WATER, 0.0F);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.drowned.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     public static AttributeSupplier.Builder createAttributes() {
+diff --git a/net/minecraft/world/entity/monster/zombie/Frostbite.java b/net/minecraft/world/entity/monster/zombie/Frostbite.java
+index 0946d56edba357df51df220bf70b2be7b9bf7889..2d61e3f6b7e53a595de3eac3e9c5042081ff45bd 100644
+--- a/net/minecraft/world/entity/monster/zombie/Frostbite.java
++++ b/net/minecraft/world/entity/monster/zombie/Frostbite.java
+@@ -46,6 +46,7 @@ public class Frostbite extends RangedZombie {
+         super(type, level);
+         this.setPathfindingMalus(PathType.POWDER_SNOW, 0.0F);
+         this.setPathfindingMalus(PathType.ON_TOP_OF_POWDER_SNOW, 0.0F);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.frostbite.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
+diff --git a/net/minecraft/world/entity/monster/zombie/Husk.java b/net/minecraft/world/entity/monster/zombie/Husk.java
+index e7a6b51c1783a5a9371340c3dc3813b3148526d5..ec2d5d77229f456a00d017e4d050ec35f5117837 100644
+--- a/net/minecraft/world/entity/monster/zombie/Husk.java
++++ b/net/minecraft/world/entity/monster/zombie/Husk.java
+@@ -36,6 +36,7 @@ public class Husk extends Zombie {
+ 
+     public Husk(final EntityType<? extends Husk> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.husk.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     /*@Override // Velvety start - All Mobs burn in daylight API
+diff --git a/net/minecraft/world/entity/monster/zombie/Zombie.java b/net/minecraft/world/entity/monster/zombie/Zombie.java
+index d53122a8640f44107775c033d3787ea81397563e..f7ec56fde2ebe25f1adb612a62fffa9dce9a13b0 100644
+--- a/net/minecraft/world/entity/monster/zombie/Zombie.java
++++ b/net/minecraft/world/entity/monster/zombie/Zombie.java
+@@ -136,6 +136,7 @@ public class Zombie extends Monster {
+     public Zombie(final EntityType<? extends Zombie> type, final Level level) {
+         super(type, level);
+         this.breakDoorGoal = new BreakDoorGoal(this, com.google.common.base.Predicates.in(level.paperConfig().entities.behavior.doorBreakingDifficulty.getOrDefault(type, level.paperConfig().entities.behavior.doorBreakingDifficulty.get(EntityTypes.ZOMBIE)))); // Paper - Configurable door breaking difficulty
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.zombie.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     public Zombie(final Level level) {
+diff --git a/net/minecraft/world/entity/monster/zombie/ZombieVillager.java b/net/minecraft/world/entity/monster/zombie/ZombieVillager.java
+index cccdd35d23a6527e89900f9c119ec74ee804ef78..9f7ffd4a82304cf6883735ff916882af789664d2 100644
+--- a/net/minecraft/world/entity/monster/zombie/ZombieVillager.java
++++ b/net/minecraft/world/entity/monster/zombie/ZombieVillager.java
+@@ -84,6 +84,7 @@ public class ZombieVillager extends Zombie implements VillagerDataHolder {
+ 
+     public ZombieVillager(final EntityType<? extends ZombieVillager> type, final Level level) {
+         super(type, level);
++        this.burnsInDaylightOverride = level.velvetyConfig.mobs.zombieVillager.burnsInDaylightOverride; // Velvety - More mobs burn in daylight
+     }
+ 
+     @Override
