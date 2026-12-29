@@ -33,6 +33,15 @@ public class VelvetyGlobalConfig extends ConfigPart {
         }
     }
 
+    public Gameplay gameplay = new Gameplay();
+    public static class Gameplay extends ConfigPart {
+
+        public Anvil anvil = new Anvil();
+        public static class Anvil extends ConfigPart {
+            public boolean cumulativeCost = true;
+        }
+    }
+
     public Misc misc = new Misc();
     public static class Misc extends ConfigPart {
         public String serverModName = io.papermc.paper.ServerBuildInfo.buildInfo().brandName();
