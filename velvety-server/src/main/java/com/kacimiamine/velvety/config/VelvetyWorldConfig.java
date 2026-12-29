@@ -73,9 +73,24 @@ public class VelvetyWorldConfig extends ConfigPart {
     public Blocks blocks = new Blocks();
     public static class Blocks extends ConfigPart {
 
+        public Chest chest = new Chest();
+        public static class Chest extends ConfigPart {
+            public boolean canAlwaysOpen = false;
+        }
+
+        public EnderChest enderChest = new EnderChest();
+        public static class EnderChest extends ConfigPart {
+            public boolean canAlwaysOpen = false;
+        }
+
         public Leaves leaves = new Leaves();
         public static class Leaves extends ConfigPart {
             public boolean instantDecay = false;
+        }
+
+        public ShulkerBox shulkerBox = new ShulkerBox();
+        public static class ShulkerBox extends ConfigPart {
+            public boolean canAlwaysOpen = false;
         }
     }
 
