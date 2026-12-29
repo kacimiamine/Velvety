@@ -221,6 +221,8 @@ public class VelvetyWorldConfig extends ConfigPart {
     public Player player = new Player();
     public static class Player extends ConfigPart {
 
+        public boolean dropFullExperienceOnDeath = false;
+
         public OneHitKillCreative oneHitKillCreative = new OneHitKillCreative();
         public static class OneHitKillCreative extends ConfigPart {
             public boolean enabled = false;
