@@ -94,6 +94,15 @@ public class VelvetyWorldConfig extends ConfigPart {
         }
     }
 
+    public Gameplay gameplay = new Gameplay();
+    public static class Gameplay extends ConfigPart {
+
+        public EyeOfEnder eyeOfEnder = new EyeOfEnder();
+        public static class EyeOfEnder extends ConfigPart {
+            public double surviveAfterDeathChance = 0.8D;
+        }
+    }
+
     public Mobs mobs = new Mobs();
     public static class Mobs extends ConfigPart {
 

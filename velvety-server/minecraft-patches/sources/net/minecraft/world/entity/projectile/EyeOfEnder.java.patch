@@ -1,0 +1,11 @@
+--- a/net/minecraft/world/entity/projectile/EyeOfEnder.java
++++ b/net/minecraft/world/entity/projectile/EyeOfEnder.java
+@@ -89,7 +_,7 @@
+ 
+         if (update) { // Paper - Change EyeOfEnder target without changing other things
+         this.life = 0;
+-        this.surviveAfterDeath = this.random.nextInt(5) > 0;
++        this.surviveAfterDeath = this.level().velvetyConfig.gameplay.eyeOfEnder.surviveAfterDeathChance > this.random.nextDouble(); // Velvety - Configure Eye of Ender survive after death chance
+         } // Paper - Change EyeOfEnder target without changing other things
+     }
+ 
