@@ -49,6 +49,13 @@ jobs:
               FLAGS+=(--prerelease)
             fi
 
+          PREV_TAG=$(gh release list --exclude-drafts --limit 1 --json tagName --jq '.[].tagName')
+          cp CHANGELOG.md notes.md
+          if [[ -n "$PREV_TAG" ]]; then
+            printf '\n\n**Full changelog:** https://github.com/%s/compare/%s...%s\n' \
+            "$GITHUB_REPOSITORY" "$PREV_TAG" "$TAG_NAME" >> notes.md
+          fi
+
             gh release create "$TAG_NAME" "velvety-$TAG_NAME.jar" \
               --target "$GITHUB_SHA" \
               --title "$TAG_NAME" \
