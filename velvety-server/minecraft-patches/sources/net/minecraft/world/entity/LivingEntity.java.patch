@@ -1,0 +1,17 @@
+--- a/net/minecraft/world/entity/LivingEntity.java
++++ b/net/minecraft/world/entity/LivingEntity.java
+@@ -1471,6 +_,14 @@
+             this.stopSleeping();
+         }
+ 
++        // Velvety start - One hit kill any mob in creative
++        if (level.velvetyConfig.player.oneHitKillCreative.enabled && source.getEntity() instanceof Player player && player.isCreative()) {
++            if (!level.velvetyConfig.player.oneHitKillCreative.usePermission || player.getBukkitEntity().hasPermission("velvety.one-hit-kill-creative")) {
++                damage = Float.MAX_VALUE;
++            }
++        }
++        // Velvety end - One hit kill any mob in creative
++
+         this.noActionTime = 0;
+         if (damage < 0.0F) {
+             damage = 0.0F;

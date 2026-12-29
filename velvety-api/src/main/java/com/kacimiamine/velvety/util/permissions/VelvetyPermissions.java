@@ -14,6 +14,9 @@ public final class VelvetyPermissions {
     @CanIgnoreReturnValue
     public static Permission registerPermissions() {
         Permission velvety = DefaultPermissions.registerPermission(ROOT, "Gives the user the ability to use all Velvety features", PermissionDefault.OP);
+
+        DefaultPermissions.registerPermission(PREFIX + "one-hit-kill-creative", "Gives the user the ability to one hit kill any mob in creative mode", PermissionDefault.OP, velvety);
+
         velvety.recalculatePermissibles();
         return velvety;
     }

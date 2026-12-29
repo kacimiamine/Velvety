@@ -217,4 +217,14 @@ public class VelvetyWorldConfig extends ConfigPart {
             public TriState burnsInDaylightOverride = TriState.NOT_SET;
         }
     }
+
+    public Player player = new Player();
+    public static class Player extends ConfigPart {
+
+        public OneHitKillCreative oneHitKillCreative = new OneHitKillCreative();
+        public static class OneHitKillCreative extends ConfigPart {
+            public boolean enabled = false;
+            public boolean usePermission = true;
+        }
+    }
 }
