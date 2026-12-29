@@ -50,12 +50,12 @@ fun optionalInclude(name: String, op: (ProjectDescriptor.() -> Unit)? = null) {
 
 gradle.lifecycle.beforeProject {
     val mcVersion = providers.gradleProperty("mcVersion").get().trim()
-    val paperVersionChannel = providers.gradleProperty("channel").get().trim()
-    val paperBuildNumber = providers.environmentVariable("BUILD_NUMBER").orNull?.trim()?.toInt()
-    val versionString = if (paperBuildNumber == null) {
+    val velvetyVersionChannel = providers.gradleProperty("channel").get().trim()
+    val velvetyVersion = providers.environmentVariable("VELVETY_VERSION").orNull?.trim()
+    val versionString = if (velvetyVersion == null) {
         "$mcVersion.local-SNAPSHOT"
     } else {
-        "$mcVersion.build.$paperBuildNumber-${paperVersionChannel.lowercase()}"
+        "$mcVersion-$velvetyVersion-${velvetyVersionChannel.lowercase()}"
     }
     version = versionString
 }

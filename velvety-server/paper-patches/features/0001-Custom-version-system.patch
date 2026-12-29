@@ -1,0 +1,67 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kacimiamine <contact@kacimiamine.com>
+Date: Tue, 29 Dec 2026 17:45:20 +0100
+Subject: [PATCH] Custom version system
+
+
+diff --git a/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java b/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
+index 730230a0a4a69d96af8a521fab45c5c3ee9372e5..b7c38685606e87335e16c9b282ca4a6a73665e82 100644
+--- a/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
++++ b/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
+@@ -18,7 +18,7 @@ public record ServerBuildInfoImpl(
+     String brandName,
+     String minecraftVersionId,
+     String minecraftVersionName,
+-    OptionalInt buildNumber,
++    String velvetyVersion, // Velvety - Custom version system
+     Instant buildTime,
+     Optional<String> gitBranch,
+     Optional<String> gitCommit
+@@ -32,6 +32,7 @@ public record ServerBuildInfoImpl(
+ 
+     private static final String BRAND_PAPER_NAME = "Paper";
+     private static final String BRAND_VELVETY_NAME = "Velvety"; // Velvety - Rebrand
++    private static final String ATTRIBUTE_VELVETY_VERSION = "Velvety-Version"; // Velvety - Custom version system
+ 
+     private static final String BUILD_DEV = "DEV";
+ 
+@@ -48,10 +49,10 @@ public record ServerBuildInfoImpl(
+                 .orElse(BRAND_VELVETY_NAME), // Velvety - Rebrand
+             SharedConstants.getCurrentVersion().id(),
+             SharedConstants.getCurrentVersion().name(),
+-            getManifestAttribute(manifest, ATTRIBUTE_BUILD_NUMBER)
+-                .map(Integer::parseInt)
+-                .map(OptionalInt::of)
+-                .orElse(OptionalInt.empty()),
++            // Velvety start - Custom version system
++            getManifestAttribute(manifest, ATTRIBUTE_VELVETY_VERSION)
++                .orElse(""),
++            // Velvety end - Custom version system
+             getManifestAttribute(manifest, ATTRIBUTE_BUILD_TIME)
+                 .map(Instant::parse)
+                 .orElse(Main.BOOT_TIME),
+@@ -65,13 +66,22 @@ public record ServerBuildInfoImpl(
+         return brandId.equals(this.brandId) || brandId.equals(BRAND_PAPER_ID); // Velvety - Rebrand
+     }
+ 
++    // Velvety start - Custom version system
++    @Override
++    public java.util.OptionalInt buildNumber() {
++        return java.util.OptionalInt.empty();
++    }
++    // Velvety end - Custom version system
++
+     @Override
+     public @NotNull String asString(final @NotNull StringRepresentation representation) {
+         final StringBuilder sb = new StringBuilder();
+         sb.append(this.minecraftVersionId);
+         sb.append('-');
+-        if (this.buildNumber.isPresent()) {
+-            sb.append(this.buildNumber.getAsInt());
++        // Velvety start - Custom version system
++        if (!this.velvetyVersion.isEmpty()) {
++            sb.append(this.velvetyVersion);
++        // Velvety end - Custom version system
+         } else {
+             sb.append(BUILD_DEV);
+         }

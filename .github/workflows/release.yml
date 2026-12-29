@@ -3,7 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - "ver/**"
+      - "main"
+      - "dev/**"
 
 permissions:
   contents: write
@@ -22,14 +23,14 @@ jobs:
       - name: Get Properties
         run: |
           MC_VERSION=$(grep '^mcVersion=' gradle.properties | cut -d'=' -f2)
-          BUILD_NUMBER=$(grep '^buildNumber=' gradle.properties | cut -d'=' -f2)
+          VELVETY_VERSION=$(grep '^velvetyVersion=' gradle.properties | cut -d'=' -f2)
           CHANNEL=$(grep '^channel=' gradle.properties | cut -d'=' -f2)
           CHANNEL=${CHANNEL,,}
-          TAG_NAME="$MC_VERSION-$BUILD_NUMBER-$CHANNEL"
+          TAG_NAME="$MC_VERSION-$VELVETY_VERSION-$CHANNEL"
 
           cat >> "$GITHUB_ENV" <<EOF
           MC_VERSION=$MC_VERSION
-          BUILD_NUMBER=$BUILD_NUMBER
+          VELVETY_VERSION=$VELVETY_VERSION
           CHANNEL=$CHANNEL
           TAG_NAME=$TAG_NAME
           EOF
@@ -37,22 +38,7 @@ jobs:
       - name: Create PaperclipJar
         run: |
           ./gradlew createPaperclipJar --stacktrace
-          mv velvety-server/build/libs/velvety-paperclip-$MC_VERSION.build.$BUILD_NUMBER-$CHANNEL.jar velvety-$TAG_NAME.jar
-
-      - name: Generate Changelog
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ "$BUILD_NUMBER" = "1" ]; then
-            echo "Initial $MC_VERSION update" > changelog.md
-          else
-            BASE_VERSION=${MC_VERSION%%-*}
-            PREV_TAG=$(git describe --tags --abbrev=0 --match="$BASE_VERSION-*" HEAD^)
-
-            gh api --paginate "repos/$GITHUB_REPOSITORY/compare/$PREV_TAG...$GITHUB_SHA?per_page=100" \
-            --jq '.commits[] | "- [`\(.sha[0:7])`](\(.html_url)) - \(.commit.message | split("\n")[0]) " + (if .author then "@\(.author.login)" else .commit.author.name end)' \
-            > changelog.md
-          fi
+          mv velvety-server/build/libs/velvety-paperclip-$TAG_NAME.jar velvety-$TAG_NAME.jar
 
       - name: Create Release
         env:
@@ -66,5 +52,5 @@ jobs:
             gh release create "$TAG_NAME" "velvety-$TAG_NAME.jar" \
               --target "$GITHUB_SHA" \
               --title "$TAG_NAME" \
-              --notes-file changelog.md \
+              --notes-file CHANGELOG.md \
               "${FLAGS[@]}"

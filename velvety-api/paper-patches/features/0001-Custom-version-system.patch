@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kacimiamine <contact@kacimiamine.com>
+Date: Tue, 29 Dec 2026 17:45:17 +0100
+Subject: [PATCH] Custom version system
+
+
+diff --git a/src/main/java/io/papermc/paper/ServerBuildInfo.java b/src/main/java/io/papermc/paper/ServerBuildInfo.java
+index 0ff0e7271ea69e36a9d4a9c62076ed5099a3b5f3..1f8859ccb9092bd4797fa6ac70ec9f6421fa6b20 100644
+--- a/src/main/java/io/papermc/paper/ServerBuildInfo.java
++++ b/src/main/java/io/papermc/paper/ServerBuildInfo.java
+@@ -80,9 +80,20 @@ public interface ServerBuildInfo {
+      * Gets the build number.
+      *
+      * @return the build number
++     * @deprecated I don't use build numbers
+      */
++    @Deprecated(since = "26.4") // Velvety - Custom version system
+     OptionalInt buildNumber();
+ 
++    // Velvety start - Custom version system
++    /**
++     * Gets the Velvety version.
++     *
++     * @return the Velvety version
++     */
++    String velvetyVersion();
++    // Velvety end - Custom version system
++
+     /**
+      * Gets the build time.
+      *
+diff --git a/src/test/java/io/papermc/paper/TestServerBuildInfo.java b/src/test/java/io/papermc/paper/TestServerBuildInfo.java
+index 31fe24ea9a5ac4af790a4d880747472757d22ef1..be12972ac5635463e224abbbf886bcad638e145a 100644
+--- a/src/test/java/io/papermc/paper/TestServerBuildInfo.java
++++ b/src/test/java/io/papermc/paper/TestServerBuildInfo.java
+@@ -37,6 +37,13 @@ public class TestServerBuildInfo implements ServerBuildInfo {
+     }
+ 
+     @Override
++    // Velvety start - Custom version system
++    public String velvetyVersion() {
++        throw new UnsupportedOperationException();
++    }
++
++    @Override
++    // Velvety end - Custom version system
+     public Instant buildTime() {
+         throw new UnsupportedOperationException();
+     }
