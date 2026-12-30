@@ -22,7 +22,7 @@ commits=$(curl -fsSL -H "Accept: application/vnd.github+json" \
 
 git add -A
 git commit -F - <<EOF_MSG
-Updated Upstream (Paper)
+upstream: Updated Upstream (Paper)
 
 Upstream has released updates that appear to apply and compile correctly
 
