@@ -91,8 +91,8 @@ public class VelvetyVersionFetcher implements VersionFetcher {
                 case UNKNOWN -> COMPONENT_LOGGER.warn(text("*** You are running an unknown version! Cannot fetch version info ***"));
                 case OUTDATED -> {
                     COMPONENT_LOGGER.warn(text("*************************************************************************************"));
-                    COMPONENT_LOGGER.warn(text("*** You are running an outdated version of Velvety (" + BUILD_INFO.velvetyVersion() + ")!"));
-                    COMPONENT_LOGGER.warn(text("Latest is: " + result.latest));
+                    COMPONENT_LOGGER.warn(text("*** You are running an outdated version of Velvety (" + BUILD_INFO.velvetyVersion() + ")! ***"));
+                    COMPONENT_LOGGER.warn(text("*** Latest is: " + result.latest + " ***"));
                     COMPONENT_LOGGER.warn(text("*** Please update to the latest version on " + DOWNLOAD_PAGE + " ***"));
                     COMPONENT_LOGGER.warn(text("*************************************************************************************"));
                 }
