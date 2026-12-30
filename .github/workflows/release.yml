@@ -44,9 +44,13 @@ jobs:
         env:
             GH_TOKEN: ${{ github.token }}
         run: |
-          PREV_TAG=$(git describe --tags --abbrev=0 2>/dev/null || true)
-          RANGE=${PREV_TAG:+$PREV_TAG..}HEAD
-          LOG=$(git log "$RANGE" --no-merges --format="%s ([%h]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/%H)) by %an" | sed -E 's/\[(ci skip|skip ci)\]//g; s/^ *//; s/^\[release\] *//; s/  +/ /g')
+          PREV_TAG=$(git describe --tags --abbrev=0 "$GITHUB_SHA" 2>/dev/null || true)
+          RANGE=${PREV_TAG:+$PREV_TAG..}$GITHUB_SHA
+          echo "Previous tag: ${PREV_TAG:-none}, commits: $(git rev-list --count "$RANGE")"
+
+          LOG=$(git log "$RANGE" --no-merges --format="%s ([%h]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/%H)) by %an" \
+          | sed -E 's/\[(ci skip|skip ci)\]//g; s/^ *//' \
+          | sed -E '/^\[release\]/{/^\[release\] *[a-z]+(\([^)]*\))?!?:/!d;}; s/^\[release\] *//; s/  +/ /g')
 
           section() {
             local lines
