@@ -177,7 +177,7 @@ public class VelvetyVersionFetcher implements VersionFetcher {
                     if (!release.get("prerelease").getAsBoolean()) return new FetchResult(tag[1], FetchStatus.OUTDATED);
                     if (beta.isEmpty()) beta = tag[1];
                 }
-                return beta.isEmpty() ? new FetchResult(beta, FetchStatus.LATEST) : new FetchResult(velvetyVersion, FetchStatus.LATEST_IS_BETA);
+                return beta.isEmpty() ? new FetchResult(velvetyVersion, FetchStatus.LATEST) : new FetchResult(beta, FetchStatus.LATEST_IS_BETA);
             } catch (final JsonSyntaxException | NumberFormatException e) {
                 LOGGER.error("Error parsing json from GitHub's API", e);
                 return new FetchResult(velvetyVersion, FetchStatus.ERROR);
