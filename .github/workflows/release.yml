@@ -46,7 +46,7 @@ jobs:
         run: |
           PREV_TAG=$(git describe --tags --abbrev=0 2>/dev/null || true)
           RANGE=${PREV_TAG:+$PREV_TAG..}HEAD
-          LOG=$(git log "$RANGE" --no-merges --format='%s (%h)' | sed -E 's/\[(ci skip|skip ci)\]//g; s/^ *//; s/^\[release\] *//; s/  +/ /g')
+          LOG=$(git log "$RANGE" --no-merges --format="%s ([%h]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/%H)) by %an" | sed -E 's/\[(ci skip|skip ci)\]//g; s/^ *//; s/^\[release\] *//; s/  +/ /g')
 
           section() {
             local lines
