@@ -48,7 +48,7 @@ jobs:
           RANGE=${PREV_TAG:+$PREV_TAG..}$GITHUB_SHA
           echo "Previous tag: ${PREV_TAG:-none}, commits: $(git rev-list --count "$RANGE")"
 
-          LOG=$(git log "$RANGE" --no-merges --format="%s ([%h]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/%H)) by %an" \
+          LOG=$(git log "$RANGE" --no-merges --format="%s ([%h]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/%H)) - %an" \
           | sed -E 's/\[(ci skip|skip ci)\]//g; s/^ *//' \
           | sed -E '/^\[release\]/{/^\[release\] *[a-z]+(\([^)]*\))?!?:/!d;}; s/^\[release\] *//; s/  +/ /g')
 
