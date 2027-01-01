@@ -1,0 +1,14 @@
+--- a/net/minecraft/world/entity/animal/sheep/Sheep.java
++++ b/net/minecraft/world/entity/animal/sheep/Sheep.java
+@@ -345,6 +_,11 @@
+         final ServerLevelAccessor level, final DifficultyInstance difficulty, final EntitySpawnReason spawnReason, final @Nullable SpawnGroupData groupData
+     ) {
+         this.setColor(getRandomSheepColor(level, this.blockPosition()));
++        // Velvety start - Chance for jeb sheep to spawn
++        if (level.getLevel().velvetyConfig.mobs.sheep.jebSpawnChance > this.random.nextDouble()) {
++            this.setCustomName(net.minecraft.network.chat.Component.translatable("jeb_"));
++        }
++        // Velvety end - Chance for jeb sheep to spawn
+         return super.finalizeSpawn(level, difficulty, spawnReason, groupData);
+     }
+ }

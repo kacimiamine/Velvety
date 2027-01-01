@@ -171,6 +171,11 @@ public class VelvetyWorldConfig extends ConfigPart {
             public TriState burnsInDaylightOverride = TriState.NOT_SET;
         }
 
+        public Sheep sheep = new Sheep();
+        public static class Sheep extends ConfigPart {
+            public double jebSpawnChance = 0.0D;
+        }
+
         public Silverfish silverfish = new Silverfish();
         public static class Silverfish extends ConfigPart {
             public TriState burnsInDaylightOverride = TriState.NOT_SET;
